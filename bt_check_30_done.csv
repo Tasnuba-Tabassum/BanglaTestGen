@@ -1,0 +1,83 @@
+id,bn_spec,bt_spec,meaning_ok (yes/minor/no),note
+mbpp-96,একটি প্রদত্ত পূর্ণসংখ্যার বিভাজক সংখ্যা খুঁজে বের করার জন্য একটি পাইথন ফাংশন লিখুন।,Write a Python function to find the number of divisors of a given positive integer.,Yes,
+mbpp-592,"দ্বিপদী সহগগুলির উৎপাদনের যোগফল খুঁজে বের করার জন্য একটি পাইথন ফাংশন লিখুন।
+Exammple:
+sum_Of_product(n)","Write a Python function to find the sum of binomial coefficients.
+Example:
+sum_of_product(n)",NO,product missing
+mbpp-932,একটি প্রদত্ত স্ট্রিং তালিকা থেকে ডুপ্লিকেট শব্দ অপসারণের জন্য একটি ফাংশন লিখুন।,Write a function to remove duplicate words from a given string list.,Yes,
+mbpp-751,"প্রদত্ত অ্যারেটি min heap প্রতিনিধিত্ব করে কিনা তা পরীক্ষা করার জন্য একটি ফাংশন লিখুন।
+Exammple:
+check_min_heap(lst, n)","Write a function to check if the given array represents a min heap.
+Example:
+check_min_heap(lst, n)",Yes,
+mbpp-454,একটি ফাংশন লিখুন যা 'z' ধারণকারী একটি শব্দের সাথে মিলে যায়।,Write a function that concatenates with the word 'z'.,No,match vs concatenate
+mbpp-55,জ্যামিতিক সিরিজের টি-নং পদটি খুঁজে বের করার জন্য একটি ফাংশন লিখুন।,Write a function to find the T-th term of a geometric series.,Yes,
+mbpp-297,একটি প্রদত্ত নেস্টেড তালিকা কাঠামো সমতল করার জন্য একটি ফাংশন লিখুন।,Write a function to flatten a given nested list structure.,Yes,
+mbpp-182,"রেজেক্স ব্যবহার করে বড়, ছোট, বিশেষ অক্ষর এবং সংখ্যাসূচক মান খুঁজে পেতে একটি ফাংশন লিখুন।","Write a function using regex to find the largest, smallest, special character, and digit values.",No,uppercase vs largest
+mbpp-431,এমন একটি ফাংশন লিখুন যা দুটি তালিকা গ্রহণ করে এবং সত্য ফেরত দেয় যদি তাদের কমপক্ষে একটি সাধারণ উপাদান থাকে।,Write a function that takes two lists and returns true if they have at least one common element.,Yes,
+mbpp-497,একটি শঙ্কুর পৃষ্ঠতল এলাকা খুঁজে বের করার জন্য একটি ফাংশন লিখুন।,Write a function to find the surface area of a cone.,Yes,
+mbpp-143,প্রদত্ত টিউপলে উপস্থিত তালিকার সংখ্যা খুঁজে বের করার জন্য একটি ফাংশন লিখুন।,Write a function to find the number of lists present in the given tuple.,Yes,
+mbpp-798,"একটি অ্যারের যোগফল খুঁজে পেতে একটি পাইথন ফাংশন লিখুন।
+Exammple:
+_sum(lst)","Write a Python function to find the sum of an array.
+Example:
+_sum(lst)",Yes,
+mbpp-691,"প্রদত্ত টিপল তালিকার ২য় উপাদানগুলির উপর ভিত্তি করে 1ম উপাদানগুলিকে গ্রুপ করার জন্য একটি ফাংশন লিখুন।
+Exammple:
+group_element(lst)","Write a function that groups the first elements based on the second elements of the given tuple list.
+Example:
+group_element(lst)",Yes,
+mbpp-608,"একটি পাইথন ফাংশন লিখুন nth বেল নম্বর খুঁজে পেতে।
+Exammple:
+bell_Number(n)","Write a Python function to find the nth bell number.
+Example:
+bell_Number(n)",Yes,
+mbpp-494,প্রদত্ত বাইনারি টিপলকে পূর্ণসংখ্যায় রূপান্তর করার জন্য একটি ফাংশন লিখুন।,Write a function to convert a given binary string to an integer.,No,tuple vs string
+mbpp-458,একটি আয়তক্ষেত্রের ক্ষেত্রফল খুঁজে বের করার জন্য একটি ফাংশন লিখুন।,Write a function to find the area of a rectangle.,Yes,
+mbpp-926,n-তম rencontres সংখ্যা খুঁজে বের করার জন্য একটি ফাংশন লিখুন।,Write a function to find the n-th Rencontres number.,Yes,
+mbpp-934,nth ডেলানয় সংখ্যা খুঁজে বের করার জন্য একটি ফাংশন লিখুন।,Write a function to find the nth smallest number.,No,Delannoy vs smallest
+mbpp-622,"একই আকারের দুটি সাজানো অ্যারের মধ্যমা খুঁজে বের করার জন্য একটি ফাংশন লিখুন।
+Exammple:
+get_median(lst, lst2, n)","Write a function to find the median of two arranged arrays of the same size.
+Example:
+get_median(lst, lst2, n)",Minor,sorted vs arranged
+mbpp-778,"একটি প্রদত্ত তালিকার উপাদানগুলির পরপর ডুপ্লিকেটগুলিকে উপ-তালিকাগুলিতে প্যাক করার জন্য একটি ফাংশন লিখুন।
+Exammple:
+pack_consecutive_duplicates(lst)","Write a function to pack consecutive duplicates of elements in a given list into sublists.
+Example:
+pack_consecutive_duplicates(lst)",Yes,
+mbpp-655,"একটি পাইথন ফাংশন লিখুন যা n প্রাকৃতিক সংখ্যার পঞ্চম শক্তির যোগফল খুঁজে বের করবে।
+Exammple:
+fifth_Power_Sum(n)","Write a Python function that will find the sum of the fifth powers of all natural numbers up to n.
+Example:
+fifth_Power_Sum(n)",Yes,
+mbpp-216,একটি নেস্টেড তালিকা অন্য নেস্টেড তালিকার একটি উপসেট কিনা তা পরীক্ষা করার জন্য একটি ফাংশন লিখুন।,Write a function to check if one nested list is a subset of another nested list.,Yes,
+mbpp-753,"একটি ফাংশন লিখুন যাতে টুপল তালিকা থেকে সর্বনিম্ন k রেকর্ড পাওয়া যায়।
+Exammple:
+min_k(lst, n)","Write a function that takes a tuple list and returns the minimum k records.
+Example:
+min_k(lst, n)",Yes,
+mbpp-517,"প্রদত্ত তালিকা থেকে বৃহত্তম ধনাত্মক সংখ্যা খুঁজে পেতে একটি পাইথন ফাংশন লিখুন।
+Exammple:
+largest_pos(lst)","Write a Python function to find the largest positive number from the given list.
+Example:
+largest_pos(lst)",Yes,
+mbpp-731,"একটি শঙ্কুর পার্শ্বীয় পৃষ্ঠতল এলাকা খুঁজে পেতে একটি ফাংশন লিখুন।
+Exammple:
+lateralsurface_cone(n, n2)","Write a function to find the lateral surface area of a cone.
+Example:
+lateralsurface_cone(n, n2)",Yes,
+mbpp-272,টুপল রেকর্ডের তালিকা থেকে রিয়ার এলিমেন্ট এক্সট্রাকশন সম্পাদন করার জন্য একটি ফাংশন লিখুন।,Write a function to perform the extraction and modification of river elements from a list of tuple records.,Minor,modification added
+mbpp-475,মান অনুযায়ী কাউন্টার বাছাই করার জন্য একটি ফাংশন লিখুন।,Write a function to select the counter based on the value.,Yes,
+mbpp-286,একটি ফাংশন লিখুন যা সংশোধিত অ্যারেতে সংলগ্ন অ্যারের বৃহত্তম যোগফল খুঁজে বের করে যা প্রদত্ত অ্যারেকে k বার পুনরাবৃত্তি করে গঠিত হয়।,"Write a function that finds the maximum sum of a contiguous subarray in the modified array, which is formed by repeating the given array k times.",Minor,Subset vs  contiguous  subarray
+mbpp-598,"প্রদত্ত সংখ্যাটি আর্মস্ট্রং কিনা তা পরীক্ষা করার জন্য একটি ফাংশন লিখুন।
+Exammple:
+armstrong_number(n)","Write a function to check if the given number is an Armstrong number.
+Example:
+armstrong_number(n)",Yes,
+mbpp-766,"একটি প্রদত্ত তালিকার সমস্ত পরপর আইটেম জুড়ি উপর পুনরাবৃত্তি করার জন্য একটি ফাংশন লিখুন।
+Exammple:
+pair_wise(lst)","Write a function that cycles through all the consecutive items of a given list.
+Example:
+pair_wise(lst)",Minor,

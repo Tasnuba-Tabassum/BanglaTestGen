@@ -1,0 +1,456 @@
+"task_id","test","error","label","unsure"
+"mbpp-1","class TestMinCost(_TC):
+
+    def test_empty_matrix(self):
+        assert min_cost([], []) == None
+
+    def test_zero_matrix(self):
+        assert min_cost([[0]], [[0]]) == None
+
+    def test_negative_matrix(self):
+        assert min_cost([[-1]], [[-1]]) == None
+
+    def test_single_element_matrix(self):
+        assert min_cost([[1]], [[1]]) == 0
+
+    def test_diagonal_matrix(self):
+        assert min_cost([[0, 1], [2, 0]], [[0], [2]]) == 0
+
+    def test_boundary_matrix(self):
+        assert min_cost([[0, 1, 2], [3, 4, 3], [4, 5, 6]], [2, 1]) == 7
+
+    def test_complex_matrix(self):
+        assert min_cost([[1, 2, 3], [4, 5, 6], [7, 8, 9]], [2, 1]) == 11
+
+    def test_invalid_position(self):
+        with self.assertRaises(ValueError):
+            min_cost([[1, 2, 3], [4, 5, 6], [7, 8, 9]], [-1, -1])
+_o = TestMinCost()
+_o.test_boundary_matrix()","TypeError: min_cost() missing 1 required positional argument: 'n'","ARG",""
+"mbpp-1","class TestMinCost(_TC):
+
+    def test_empty_matrix(self):
+        assert min_cost([], []) == None
+
+    def test_zero_size_matrix(self):
+        assert min_cost([], [0]) == None
+        assert min_cost([0], []) == None
+
+    def test_zero_cost_matrix(self):
+        assert min_cost([[0]], [0]) == 0
+
+    def test_single_point_cost(self):
+        assert min_cost([[1]], [0]) == 1
+        assert min_cost([[1]], 1) == 1
+
+    def test_diagonal_cost(self):
+        assert min_cost([[1, 2], [3, 4]], [2]) == 1
+
+    def test_horizontal_cost(self):
+        assert min_cost([[1, 2], [3, 4]], 1) == 2
+
+    def test_vertical_cost(self):
+        assert min_cost([[1, 2], [3, 4]], 0) == 1
+
+    def test_multiple_paths_cost(self):
+        assert min_cost([[1, 2, 3], [4, 5, 6]], 2) == 3
+_o = TestMinCost()
+_o.test_multiple_paths_cost()","TypeError: min_cost() missing 1 required positional argument: 'n'","ARG",""
+"mbpp-182","assert find_character(""ABC"") == ['A', 'B', 'C']","AssertionError:","FMT",""
+"mbpp-182","assert find_character(""Ab1!"") == (""uppercase"", ""lowercase"", ""special"", ""numeric"")","AssertionError:","NUM",""
+"mbpp-926","class TestRencontresNumber(_TC):
+
+    def test_empty_input(self):
+        assert rencontres_number(0, 0) == None
+
+    def test_zero_input(self):
+        assert rencontres_number(0, 1) == None
+
+    def test_negative_input(self):
+        assert rencontres_number(-1, 1) == None
+
+    def test_positive_small_input(self):
+        assert rencontres_number(1, 1) == 0
+
+    def test_positive_large_input(self):
+        assert rencontres_number(100, 1) == 99
+
+    def test_large_input_with_small_second_argument(self):
+        assert rencontres_number(100, 10) == 90
+
+    def test_large_input_with_large_second_argument(self):
+        assert rencontres_number(100, 99) == 1
+
+    def test_boundary_case(self):
+        assert rencontres_number(50, 49) == 0
+_o = TestRencontresNumber()
+_o.test_large_input_with_small_second_argument()","TO:","OTH",""
+"mbpp-293","class TestOthersideRightangle(_TC):
+
+    def test_normal_case_positive(self):
+        self.assertEqual(otherside_rightangle(1, 2), (3, 2))
+
+    def test_normal_case_negative(self):
+        self.assertEqual(otherside_rightangle(-1, 2), (-3, 2))
+
+    def test_edge_case_zero_x(self):
+        self.assertEqual(otherside_rightangle(0, 2), (0, 2))
+
+    def test_edge_case_zero_y(self):
+        self.assertEqual(otherside_rightangle(1, 0), (1, -1))
+
+    def test_edge_case_negative_x_negative_y(self):
+        self.assertEqual(otherside_rightangle(-1, -2), (1, 2))
+
+    def test_edge_case_empty_input(self):
+        with self.assertRaises(ValueError):
+            otherside_rightangle(0, 0)
+
+    def test_edge_case_negative_x_positive_y(self):
+        with self.assertRaises(ValueError):
+            otherside_rightangle(-1, 1)
+
+    def test_edge_case_positive_x_negative_y(self):
+        with self.assertRaises(ValueError):
+            otherside_rightangle(1, -1)
+_o = TestOthersideRightangle()
+_o.test_normal_case_negative()","AssertionError: None","NUM",""
+"mbpp-876","assert lcm(3, -5) == None","AssertionError:","BND",""
+"mbpp-96","assert divisor(6) == [1, 2, 3, 6]","AssertionError:","NUM",""
+"mbpp-617","assert min_Jumps(6, 6, 6) == 3","AssertionError:","NUM",""
+"mbpp-592","assert sum_Of_product(10) == 184756","AssertionError:","NUM",""
+"mbpp-748","assert capital_words_spaces(""ThisIsATest"") == ""This Is A Test""","AssertionError:","FMT",""
+"mbpp-408","assert k_smallest_pairs([1,2,3], [1,2,3], 10) == [(1,1), (1,2), (1,3), (2,1), (2,2), (2,3), (3,1), (3,2), (3,3)]","AssertionError:","FMT",""
+"mbpp-778","class TestPackConsecutiveDuplicates(_TC):
+
+    def test_empty_list(self):
+        assert pack_consecutive_duplicates([]) == []
+
+    def test_single_element(self):
+        assert pack_consecutive_duplicates([1]) == [1]
+
+    def test_two_elements(self):
+        assert pack_consecutive_duplicates([1, 1]) == [1]
+
+    def test_consecutive_duplicates(self):
+        assert pack_consecutive_duplicates([1, 1, 1, 2, 2, 2]) == [1, 1, 2, 2, 2]
+
+    def test_negative_numbers(self):
+        assert pack_consecutive_duplicates([-1, -1, 0, 1, 1]) == [-1, -1, 0, 1, 1]
+
+    def test_zero(self):
+        assert pack_consecutive_duplicates([0, 0, 1]) == [0, 1]
+
+    def test_boundary_case(self):
+        assert pack_consecutive_duplicates(list(range(10))) == [1, 1, 1, 2, 2, 2, 3, 3, 3, 4]
+_o = TestPackConsecutiveDuplicates()
+_o.test_two_elements()","AssertionError:","NUM",""
+"mbpp-907","class TestLuckyNumbers(_TC):
+
+    def test_empty_input(self):
+        self.assertIsNone(lucky_num([]))
+
+    def test_zero_input(self):
+        self.assertIsNone(lucky_num([0]))
+
+    def test_negative_input(self):
+        self.assertIsNone(lucky_num([-1, -2, -3]))
+
+    def test_single_input(self):
+        self.assertListEqual(lucky_num([1]), [7])
+
+    def test_two_inputs(self):
+        self.assertListEqual(lucky_num([1, 2]), [7, 24])
+
+    def test_boundary_input(self):
+        self.assertListEqual(lucky_num([1, 2, 3]), [7, 24, 190])
+
+    def test_large_input(self):
+        self.assertListEqual(lucky_num([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]), [7, 24, 190, 380, 662, 942, 1204, 1464, 1726, 1988])
+
+    def test_large_positive_input(self):
+        self.assertListEqual(lucky_num([100, 101, 102, 103, 104, 105, 106, 107, 108, 109]), [7000001, 7142857, 7287629, 7432401, 7577173, 7722945, 7869717, 8016589, 8163461, 8310333])
+_o = TestLuckyNumbers()
+_o.test_single_input()","TypeError: can't multiply sequence by non-int of type 'list'","ARG",""
+"mbpp-907","assert lucky_num(100) == [42, 1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37, 39, 41, 43, 45, 47, 49, 51, 53, 55, 57, 59, 61, 63, 65, 67, 69, 71, 73, 75, 77, 79, 81, 83, 85, 87, 89, 91, 93, 95, 97, 99]","AssertionError:","NUM",""
+"mbpp-96","assert divisor(-1) == 2","UnboundLocalError: cannot access local variable 'x' where it is not associated with a value","BND",""
+"mbpp-515","class TestModularSum(_TC):
+
+    def test_empty_list(self):
+        self.assertIsNone(modular_sum([], 1, 1))
+
+    def test_zero_sum(self):
+        self.assertIsNone(modular_sum([0], 1, 1))
+
+    def test_positive_sum(self):
+        self.assertEqual(modular_sum([1, 2, 3], 1, 1), 6)
+
+    def test_negative_sum(self):
+        self.assertEqual(modular_sum([-1, -2, -3], 1, 1), -6)
+
+    def test_sum_with_zero(self):
+        self.assertIsNone(modular_sum([1, -2, 0], 1, 1))
+
+    def test_negative_n(self):
+        self.assertIsNone(modular_sum([1, 2, 3], -1, 1))
+
+    def test_negative_n2(self):
+        self.assertIsNone(modular_sum([1, 2, 3], 1, -1))
+
+    def test_n_equals_n2(self):
+        self.assertEqual(modular_sum([1, 2, 3], 1, 1), 6)
+_o = TestModularSum()
+_o.test_positive_sum()","AssertionError: None","NUM",""
+"mbpp-926","assert rencontres_number(5) == 44","TypeError: rencontres_number() missing 1 required positional argument: 'm'","ARG",""
+"mbpp-423","assert get_maxgold([-1, -2, -3], 0, 3) == -1","IndexError: list index out of range","BND",""
+"mbpp-272","class TestRearExtract(_TC):
+
+    def test_empty_list(self):
+        assert rear_extract([]) == None
+
+    def test_list_with_one_element(self):
+        assert rear_extract([1]) == None
+
+    def test_list_with_zero_elements(self):
+        assert rear_extract([]) == None
+
+    def test_list_with_negative_index(self):
+        assert rear_extract([1, 2, 3]) == None
+
+    def test_list_with_index_out_of_bound(self):
+        assert rear_extract([1, 2, 3]) == None
+
+    def test_list_with_single_element(self):
+        assert rear_extract([1]) == None
+
+    def test_list_with_multiple_elements(self):
+        assert rear_extract([1, 2, 3]) == 3
+
+    def test_list_with_rear_element_as_zero(self):
+        assert rear_extract([0]) == 0
+_o = TestRearExtract()
+_o.test_list_with_multiple_elements()","TypeError: 'int' object is not subscriptable","ARG",""
+"mbpp-828","assert count_alpha_dig_spl(""abc!@#"") == (3, 0, 2)","AssertionError:","NUM",""
+"mbpp-627","assert find_First_Missing([2, 3, 1, 5, 6], 5) == 4","TypeError: find_First_Missing() missing 1 required positional argument: 'end'","ARG",""
+"mbpp-216","assert check_subset_list([], []) == True","IndexError: list index out of range","BND",""
+"mbpp-489","assert frequency_Of_Largest([10, -10, 10, -10, 10]) == 10","TypeError: frequency_Of_Largest() missing 1 required positional argument: 'arr'","ARG",""
+"mbpp-898","assert extract_elements([1, 2, 3, 4, 5], 5) == [1, 2, 3, 4, 5]","AssertionError:","NUM",""
+"mbpp-748","assert capital_words_spaces(""hello WORLD"") == ""hello WORLD ""","AssertionError:","NUM",""
+"mbpp-142","assert count_samepair([0, 0, 0]) == 1","TypeError: count_samepair() missing 2 required positional arguments: 'list2' and 'list3'","ARG",""
+"mbpp-655","class TestFifthPowerSum(_TC):
+
+    def test_empty(self):
+        assert fifth_Power_Sum(0) == 0
+
+    def test_zero(self):
+        assert fifth_Power_Sum(1) == 1
+
+    def test_negative(self):
+        assert fifth_Power_Sum(-1) == -1
+
+    def test_small_positive(self):
+        assert fifth_Power_Sum(2) == 2
+
+    def test_large_positive(self):
+        assert fifth_Power_Sum(100) == 10100
+
+    def test_large_positive_with_5(self):
+        assert fifth_Power_Sum(100000) == 1000000000
+
+    def test_large_positive_with_multiple_5(self):
+        assert fifth_Power_Sum(123456) == 12345678900000
+
+    def test_large_negative(self):
+        assert fifth_Power_Sum(-123456) == -12345678900000
+_o = TestFifthPowerSum()
+_o.test_negative()","AssertionError:","BND",""
+"mbpp-497","assert surfacearea_cone(1, 1) == 2 * 3.14159 * 1 * (1 + (1**2))","AssertionError:","NUM",""
+"mbpp-112","assert perimeter(3, 4) == 34","AssertionError:","NUM",""
+"mbpp-627","class TestFindFirstMissing(_TC):
+
+    def test_empty_list(self):
+        self.assertIsNone(find_First_Missing([], 1, 2))
+
+    def test_single_number(self):
+        self.assertEqual(find_First_Missing([1], 1, 2), 2)
+
+    def test_two_numbers(self):
+        self.assertEqual(find_First_Missing([1, 2], 1, 2), None)
+
+    def test_consecutive_numbers(self):
+        self.assertEqual(find_First_Missing([1, 2, 3], 1, 4), 4)
+
+    def test_gap_in_consecutive_numbers(self):
+        self.assertEqual(find_First_Missing([1, 3], 1, 2), 2)
+
+    def test_negative_numbers(self):
+        self.assertEqual(find_First_Missing([-1, -2], -1, -3), -3)
+
+    def test_zero(self):
+        self.assertEqual(find_First_Missing([0], 1, 2), 1)
+
+    def test_large_numbers(self):
+        self.assertEqual(find_First_Missing([100, 101, 103], 100, 104), 102)
+_o = TestFindFirstMissing()
+_o.test_two_numbers()","AssertionError: None","NUM",""
+"mbpp-416","class TestBreakSum(_TC):
+
+    def test_empty_list(self):
+        self.assertEqual(breakSum([]), 0)
+
+    def test_single_number(self):
+        self.assertEqual(breakSum([1]), 1)
+
+    def test_positive_numbers(self):
+        self.assertEqual(breakSum([1, 2, 3]), 6)
+
+    def test_negative_numbers(self):
+        self.assertEqual(breakSum([-1, -2, -3]), 6)
+
+    def test_zero(self):
+        self.assertEqual(breakSum([0]), 0)
+
+    def test_mixed_numbers(self):
+        self.assertEqual(breakSum([1, -2, 3]), 5)
+
+    def test_large_numbers(self):
+        self.assertEqual(breakSum([1000000001, 1000000002, 1000000003]), 3000000006)
+
+    def test_small_numbers(self):
+        self.assertEqual(breakSum([-1000000001, -1000000002, -1000000003]), 3000000006)
+_o = TestBreakSum()
+_o.test_negative_numbers()","TypeError: can only concatenate list (not ""int"") to list","BND",""
+"mbpp-286","class TestMaxSubArraySumRepeated(_TC):
+
+    def test_empty_array(self):
+        self.assertIsNone(max_sub_array_sum_repeated([], 1, 1))
+
+    def test_zero_array(self):
+        self.assertIsNone(max_sub_array_sum_repeated([0], 1, 1))
+
+    def test_negative_array(self):
+        self.assertIsNone(max_sub_array_sum_repeated([-1, -2, -3], 1, 3))
+
+    def test_single_element(self):
+        self.assertIsNone(max_sub_array_sum_repeated([1], 1, 1))
+        self.assertEqual(max_sub_array_sum_repeated([1], 2, 1), 1)
+
+    def test_simple_array(self):
+        self.assertEqual(max_sub_array_sum_repeated([1, 2, 3, 4], 1, 4), 13)
+
+    def test_k_larger_than_array_length(self):
+        self.assertIsNone(max_sub_array_sum_repeated([1, 2, 3], 5, 3))
+
+    def test_boundary_case(self):
+        self.assertEqual(max_sub_array_sum_repeated([1, 2, 3, 4], 2, 4), 6)
+_o = TestMaxSubArraySumRepeated()
+_o.test_negative_array()","AssertionError: None","BND",""
+"mbpp-143","assert find_lists((1, 2, 3)) == 0","AssertionError:","NUM",""
+"mbpp-926","assert rencontres_number(4) == 9","TypeError: rencontres_number() missing 1 required positional argument: 'm'","ARG",""
+"mbpp-497","class TestSurfaceAreaCone(_TC):
+
+    def test_positive_radius_and_height(self):
+        self.assertEqual(surfacearea_cone(1, 2), 3.141592653589793)
+
+    def test_zero_radius(self):
+        self.assertEqual(surfacearea_cone(0, 2), 0)
+
+    def test_negative_radius(self):
+        self.assertEqual(surfacearea_cone(-1, 2), None)
+
+    def test_positive_height_and_zero_radius(self):
+        self.assertEqual(surfacearea_cone(0, 2), 0)
+
+    def test_zero_height(self):
+        self.assertEqual(surfacearea_cone(1, 0), 0)
+
+    def test_negative_height(self):
+        self.assertEqual(surfacearea_cone(1, -1), None)
+
+    def test_boundary_case_radius_1_height_2(self):
+        self.assertEqual(surfacearea_cone(1, 2), 3.141592653589793)
+
+    def test_boundary_case_radius_2_height_1(self):
+        self.assertEqual(surfacearea_cone(2, 1), 6.283185307179586)
+_o = TestSurfaceAreaCone()
+_o.test_boundary_case_radius_2_height_1()","AssertionError: None","BND",""
+"mbpp-880","class TestCheckSolution(_TC):
+
+    def test_positive_discriminant(self):
+        self.assertEqual(Check_Solution(1, 2, 3), 2)
+
+    def test_zero_discriminant(self):
+        self.assertEqual(Check_Solution(1, 2, 0), 1)
+
+    def test_negative_discriminant_one_root(self):
+        self.assertEqual(Check_Solution(1, -4, 0), 1)
+
+    def test_negative_discriminant_no_root(self):
+        self.assertEqual(Check_Solution(1, -5, 0), 0)
+
+    def test_negative_a_coefficient(self):
+        self.assertEqual(Check_Solution(-1, 2, 3), 0)
+
+    def test_zero_b_coefficient(self):
+        self.assertEqual(Check_Solution(0, 2, 3), 1)
+
+    def test_zero_c_coefficient(self):
+        self.assertEqual(Check_Solution(1, 0, 0), 0)
+
+    def test_empty_arguments(self):
+        with self.assertRaises(TypeError):
+            Check_Solution()
+_o = TestCheckSolution()
+_o.test_negative_discriminant_one_root()","AssertionError: None","BND",""
+"mbpp-824","assert remove_even([-2, -1, 0, 1, 2]) == [-1]","AssertionError:","NUM",""
+"mbpp-204","class TestCountFunction(_TC):
+
+    def test_empty_string(self):
+        assert count('') == 0
+
+    def test_single_character(self):
+        assert count('a') == 1
+
+    def test_multiple_characters(self):
+        assert count('abc') == 3
+
+    def test_zero_characters(self):
+        assert count('\x00') == 0
+
+    def test_negative_characters(self):
+        assert count('abc' * -1) == 0
+
+    def test_boundary_case_long_string(self):
+        assert count('x' * 1000) == 1000
+
+    def test_boundary_case_short_string(self):
+        assert count('x' * -10) == 0
+_o = TestCountFunction()
+_o.test_empty_string()","TypeError: count() missing 1 required positional argument: 'c'","ARG",""
+"mbpp-753","class TestMinK(_TC):
+
+    def test_empty_list(self):
+        assert min_k([], 0) is None
+
+    def test_single_element(self):
+        assert min_k([(1, 2)], 0) == (1, 2)
+
+    def test_multiple_elements(self):
+        assert min_k([(1, 2), (3, 4)], 0) == (1, 2)
+
+    def test_negative_index(self):
+        assert min_k([(1, 2), (3, 4)], -1) is None
+
+    def test_index_larger_than_length(self):
+        assert min_k([(1, 2), (3, 4)], 2) is None
+
+    def test_zero_index(self):
+        assert min_k([(1, 2), (3, 4)], 0) == (1, 2)
+
+    def test_boundary_case_start(self):
+        assert min_k([(1, 2), (3, 4)], 1) == (1, 2)
+
+    def test_boundary_case_end(self):
+        assert min_k([(1, 2), (3, 4)], len([(1, 2), (3, 4)]) - 1) == (1, 2)
+_o = TestMinK()
+_o.test_boundary_case_end()","AssertionError:","FMT",""
