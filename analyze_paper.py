@@ -81,6 +81,18 @@ for model in sorted(first.model.unique()):
     both.append(dict(model=model.split("/")[-1], **summary((w.en - w.bn)[keep])))
 show("Section IV-D: mutation gap where both languages have a valid test", both)
 
+both = []
+for name, rows in (("first", first), ("confirmatory", confirm), ("third sample", remedy)):
+    v, w = wide(rows, "n_valid"), wide(rows, "mutation_score")
+    keep = (v.en > 0) & (v.bn > 0)
+    both.append(dict(run=name, **summary((w.en - w.bn)[keep].groupby("task_id").mean())))
+show("Section IV-D: the same, averaged per task (exploratory)", both)
+
+# Section IV-G: tasks whose Bangla text spells "tuple" as \u099f\u09bf\u09aa\u09b2
+for name, rows, f in (("first", first, "tasks_bt.jsonl"), ("confirmatory", confirm, "tasks_new.jsonl")):
+    odd = {t["id"] for t in map(json.loads, open(f, encoding="utf-8")) if "\u099f\u09bf\u09aa\u09b2" in t["bn_spec"]}
+    show(f"{name} run without the {len(odd & set(rows.task_id))} evaluable tasks with this spelling", compare(rows[~rows.task_id.isin(odd)], "en", "bn"))
+
 if os.path.exists("results_first_rule.csv"):
     old = scores("results_first_rule.csv")
     print("\n== Section IV-E: earlier extraction rule (Qwen2.5 and Mistral only)")
@@ -108,6 +120,7 @@ show("First two runs split by call example (post hoc)", split)
 print("\n== Remedy runs, mean scores\n" + remedy.groupby("lang")[METRICS].mean().round(3).to_string())
 main = METRICS[:2]
 show("Table IV: first remedy run, primary", compare(exp3, "bx", "bn", main) + compare(exp3, "bt", "bn", main), 4)
+show("First study, translation per model", per_model(first, [("bt", "bn")], METRICS[:2]))
 show("First remedy run, secondary", compare(exp3, "bx", "bt") + compare(exp3, "bx", "bn", ["line_cov"]) + compare(exp3, "bt", "bn", ["line_cov"]))
 show("First remedy run per model", per_model(exp3, [("bx", "bn"), ("bt", "bn")]), 18)
 gain = []
