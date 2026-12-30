@@ -12,10 +12,12 @@ Differences are averaged over the three models. Brackets are bootstrap 95% confi
 |---|---|---|---|---|
 | First study | 78 | English - Bangla | +0.070 [0.037, 0.105] | +0.089 [0.040, 0.139] |
 | Confirmatory run | 87 | English - Bangla | +0.073 [0.032, 0.116] | +0.089 [0.035, 0.145] |
-| Remedy experiment | 79 | Bangla + call example - Bangla | +0.047 [0.008, 0.086] | +0.114 [0.056, 0.171] |
-| Remedy experiment | 79 | Translated to English - Bangla | +0.002 [-0.043, 0.044] | +0.027 [-0.031, 0.085] |
+| Remedy run 1 | 79 | Bangla + call example - Bangla | +0.047 [0.008, 0.086] | +0.114 [0.056, 0.171] |
+| Remedy run 1 | 79 | Translated to English - Bangla | +0.002 [-0.043, 0.044] | +0.027 [-0.031, 0.085] |
+| Remedy run 2 | 79 (same) | English + call example - English | +0.083 [0.035, 0.131] | +0.090 [0.036, 0.143] |
+| Remedy run 2 | 79 (same) | Gain in Bangla - gain in English | -0.036 [-0.080, 0.008] | +0.025 [-0.031, 0.081] |
 
-The pooled analysis of the first study was chosen after its results were known. The other two runs followed plans that were committed before generation.
+The pooled analysis of the first study was chosen after its results were known. The other three runs followed plans that were committed before generation.
 
 ## Files
 
@@ -23,14 +25,16 @@ The pooled analysis of the first study was chosen after its results were known. 
 |---|---|
 | `btg_patched.py` | Pipeline: task preparation, translation, generation, test extraction, mutation, scoring |
 | `PLAN_confirmatory.md` | Plan for the confirmatory run (commit `6689d58`) |
-| `PLAN_experiment3.md` | Plan for the remedy experiment (commit `82dd469`) |
+| `PLAN_experiment3.md` | Plan for remedy run 1 (commit `82dd469`) |
+| `PLAN_experiment4.md` | Plan for remedy run 2 (commit `e4305ca`) |
 | `tasks_bt.jsonl`, `gens.jsonl`, `results_all.csv` | First study: tasks, raw model outputs, scores |
 | `tasks_new.jsonl`, `gens_new.jsonl`, `results_new.csv` | Confirmatory run |
-| `tasks_exp3_bt.jsonl`, `gens_exp3_all.jsonl`, `results_exp3.csv` | Remedy experiment |
+| `tasks_exp3_bt.jsonl`, `gens_exp3_all.jsonl`, `results_exp3.csv` | Remedy run 1 |
+| `tasks_exp4.jsonl`, `gens_exp4.jsonl`, `results_exp4.csv` | Remedy run 2: same tasks, English with and without the call example |
 | `taxonomy_labeled.csv`, `taxonomy_second_annotator_done.csv` | Error labels: first labels and second annotator |
 | `bt_check_30_done.csv` | Human check of 30 back-translations |
 
-Condition names: `en` English, `bn` Bangla, `bt` Bangla translated into English by Qwen2.5, `bx` Bangla plus a call example.
+Condition names: `en` English, `bn` Bangla, `bt` Bangla translated into English by Qwen2.5, `bx` Bangla plus a call example, `ex` English plus the same call example.
 
 ## Reproduce the scores
 
@@ -41,7 +45,7 @@ pip install pandas scipy
 python btg_patched.py evaluate --tasks tasks_exp3_bt.jsonl --gens gens_exp3_all.jsonl --out results_check.csv
 ```
 
-Use the matching task and output files for the other two runs. The command runs model-written tests, so use a sandbox such as Colab.
+Use the matching task and output files for the other runs. The command runs model-written tests, so use a sandbox such as Colab.
 
 ## Generate again
 
