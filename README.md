@@ -34,6 +34,7 @@ The pooled analysis of the first study was chosen after its results were known. 
 | `taxonomy_final.csv` | Error labels reported in the paper (one annotator, 40 invalid tests) |
 | `taxonomy_second_annotator_done.csv` | The same labels as the annotator returned them, without model and language |
 | `taxonomy_labeled.csv` | Labels from the first pass, not used in the paper |
+| `taxonomy_unused_sheet.csv` | A second person's sheet, not used for the results (agrees on 6 of 40 tests, kappa 0.01) |
 | `bt_check_30_done.csv` | Human check of 30 back-translations |
 
 Condition names: `en` English, `bn` Bangla, `bt` Bangla translated into English by Qwen2.5, `bx` Bangla plus a call example, `ex` English plus the same call example.
