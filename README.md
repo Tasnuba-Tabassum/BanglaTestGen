@@ -10,7 +10,7 @@ Differences are averaged over the three models. Brackets are bootstrap 95% confi
 
 | Run | Tasks | Comparison | Validity | Mutation score |
 |---|---|---|---|---|
-| First study | 78 | English - Bangla | +0.070 [0.037, 0.105] | +0.089 [0.040, 0.139] |
+| First study | 78 | English - Bangla | +0.070 [0.037, 0.105] | +0.089 [0.041, 0.140] |
 | Confirmatory run | 87 | English - Bangla | +0.073 [0.032, 0.116] | +0.089 [0.035, 0.145] |
 | Remedy run 1 | 79 | Bangla + call example - Bangla | +0.047 [0.008, 0.086] | +0.114 [0.056, 0.171] |
 | Remedy run 1 | 79 | Translated to English - Bangla | +0.002 [-0.043, 0.044] | +0.027 [-0.031, 0.085] |
@@ -24,10 +24,13 @@ The pooled analysis of the first study was chosen after its results were known. 
 | File | Content |
 |---|---|
 | `btg_patched.py` | Pipeline: task preparation, translation, generation, test extraction, mutation, scoring |
+| `make_remedy_tasks.py` | Draws the task samples, removes or adds the call example (`bn`, `bx`, `ex`) |
+| `analyze_paper.py` | All tables and significance tests in the paper, from the score files |
 | `PLAN_confirmatory.md` | Plan for the confirmatory run (commit `6689d58`) |
 | `PLAN_experiment3.md` | Plan for remedy run 1 (commit `82dd469`) |
 | `PLAN_experiment4.md` | Plan for remedy run 2 (commit `e4305ca`) |
 | `tasks_bt.jsonl`, `gens.jsonl`, `results_all.csv` | First study: tasks, raw model outputs, scores |
+| `results_first_rule.csv` | First study scored with the earlier test-extraction rule (Qwen2.5 and Mistral) |
 | `tasks_new.jsonl`, `gens_new.jsonl`, `results_new.csv` | Confirmatory run |
 | `tasks_exp3_bt.jsonl`, `gens_exp3_all.jsonl`, `results_exp3.csv` | Remedy run 1 |
 | `tasks_exp4.jsonl`, `gens_exp4.jsonl`, `results_exp4.csv` | Remedy run 2: same tasks, English with and without the call example |
@@ -38,6 +41,18 @@ The pooled analysis of the first study was chosen after its results were known. 
 | `bt_check_30_done.csv` | Human check of 30 back-translations |
 
 Condition names: `en` English, `bn` Bangla, `bt` Bangla translated into English by Qwen2.5, `bx` Bangla plus a call example, `ex` English plus the same call example.
+
+## Reproduce the statistics
+
+No GPU and no model output is needed.
+
+```bash
+pip install pandas scipy
+python make_remedy_tasks.py --check
+python analyze_paper.py
+```
+
+The two scripts collect code that was first run in notebooks. They were added after the runs; the rules and tests are the ones in the plans. The counts of wrong-argument calls also need `results_exp3_invalid.csv` and `results_exp4_invalid.csv`, which the scoring command below writes when `--out` is `results_exp3.csv` or `results_exp4.csv`.
 
 ## Reproduce the scores
 
