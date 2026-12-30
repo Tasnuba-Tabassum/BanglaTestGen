@@ -31,7 +31,9 @@ The pooled analysis of the first study was chosen after its results were known. 
 | `tasks_new.jsonl`, `gens_new.jsonl`, `results_new.csv` | Confirmatory run |
 | `tasks_exp3_bt.jsonl`, `gens_exp3_all.jsonl`, `results_exp3.csv` | Remedy run 1 |
 | `tasks_exp4.jsonl`, `gens_exp4.jsonl`, `results_exp4.csv` | Remedy run 2: same tasks, English with and without the call example |
-| `taxonomy_labeled.csv`, `taxonomy_second_annotator_done.csv` | Error labels: first labels and second annotator |
+| `taxonomy_final.csv` | Error labels reported in the paper (one annotator, 40 invalid tests) |
+| `taxonomy_second_annotator_done.csv` | The same labels as the annotator returned them, without model and language |
+| `taxonomy_labeled.csv` | Labels from the first pass, not used in the paper |
 | `bt_check_30_done.csv` | Human check of 30 back-translations |
 
 Condition names: `en` English, `bn` Bangla, `bt` Bangla translated into English by Qwen2.5, `bx` Bangla plus a call example, `ex` English plus the same call example.
