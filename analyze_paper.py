@@ -88,6 +88,16 @@ for name, rows in (("first", first), ("confirmatory", confirm), ("third sample",
     both.append(dict(run=name, **summary((w.en - w.bn)[keep].groupby("task_id").mean())))
 show("Section IV-D: the same, averaged per task (exploratory)", both)
 
+every = pd.concat([first, confirm, remedy])
+every = every[every.lang.isin(["en", "bn"])]
+v, w = wide(every, "n_valid"), wide(every, "mutation_score")
+keep = (v.en > 0) & (v.bn > 0)
+show("Section IV-D: the same, all samples (exploratory)", [summary((w.en - w.bn)[keep].groupby("task_id").mean())])
+same = (v.en > 0) & (v.en == v.bn)
+print("cases with the same number of valid tests in both languages:", same.sum())
+show("Section IV-D: mutation gap in these cases (exploratory)", [summary((w.en - w.bn)[same].groupby("task_id").mean())])
+show("Section V: all three samples together (exploratory)", compare(every, "en", "bn"))
+
 # Section IV-G: tasks whose Bangla text spells "tuple" as \u099f\u09bf\u09aa\u09b2
 for name, rows, f in (("first", first, "tasks_bt.jsonl"), ("confirmatory", confirm, "tasks_new.jsonl")):
     odd = {t["id"] for t in map(json.loads, open(f, encoding="utf-8")) if "\u099f\u09bf\u09aa\u09b2" in t["bn_spec"]}
